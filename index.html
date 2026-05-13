@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheng Du — Real Chinese cooking, Nottingham Road, Loughborough</title>
+<meta name="description" content="Cheng Du, 20–22 Nottingham Road, Loughborough. Real Chinese food, served as it would be at home. Restaurant, takeaway, delivery. Call 01509 268383.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1E7D2;
+    --paper-2: #E9DCBE;
+    --ink: #1B0E08;
+    --ink-soft: #3D2A20;
+    --chili: #B12127;
+    --chili-deep: #7E1218;
+    --bamboo: #4F6234;
+    --brass: #B68638;
+    --rule: rgba(27, 14, 8, 0.18);
+    --rhythm: clamp(1rem, .55rem + .85vw, 1.18rem);
+    --display: "Fraunces", "Times New Roman", serif;
+    --body: "Newsreader", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--rhythm);
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(rgba(27,14,8,.045) 1px, transparent 1px),
+      radial-gradient(rgba(27,14,8,.025) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+    mix-blend-mode: multiply;
+    opacity: .85;
+  }
+
+  main, header, footer, section { position: relative; z-index: 1; }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p { text-wrap: pretty; hyphens: auto; margin: 0 0 1em; }
+
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { color: var(--chili-deep); }
+
+  /* ---- top bar ---- */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.4rem clamp(1.2rem, 4vw, 3rem);
+    font-family: var(--display);
+    font-size: .9rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar .mark {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -.01em;
+    text-transform: none;
+  }
+  .topbar a { text-decoration: none; }
+  .topbar .phone { color: var(--chili-deep); text-decoration: underline; }
+
+  /* ---- hero ---- */
+  .hero {
+    padding: clamp(2.5rem, 7vw, 6rem) clamp(1.2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  @media (min-width: 880px) {
+    .hero {
+      grid-template-columns: 1.5fr 1fr;
+      align-items: end;
+    }
+  }
+  .hero__name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3.6rem, 14vw, 11rem);
+    line-height: .88;
+    letter-spacing: -0.045em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: .15em;
+  }
+  .hero__name em {
+    font-style: italic;
+    color: var(--chili);
+    font-weight: 400;
+  }
+  .hero__caption {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+    color: var(--ink-soft);
+    max-width: 32ch;
+  }
+  .hero__meta {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    font-family: var(--display);
+    font-size: .95rem;
+    letter-spacing: .02em;
+  }
+  .hero__meta dt {
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    color: var(--ink-soft);
+    margin-bottom: .15rem;
+  }
+  .hero__meta dd { margin: 0; font-size: 1.05rem; }
+  .hero__meta dd.big { font-size: 1.4rem; }
+  .hero__meta .tel {
+    color: var(--chili-deep);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--chili-deep);
+    padding-bottom: 2px;
+  }
+
+  /* ---- chinese mark (decorative) ---- */
+  .stamp {
+    position: absolute;
+    top: clamp(2rem, 5vw, 4rem);
+    right: clamp(1.2rem, 4vw, 3rem);
+    width: clamp(54px, 7vw, 88px);
+    aspect-ratio: 1;
+    background: var(--chili);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    line-height: 1;
+    transform: rotate(-3deg);
+    box-shadow: 0 0 0 1px var(--chili), 0 0 0 4px var(--paper), 0 0 0 5px var(--chili);
+  }
+  .stamp::after {
+    content: "成都";
+    letter-spacing: -.05em;
+  }
+  @media (max-width: 540px) { .stamp { display: none; } }
+
+  /* ---- marquee ---- */
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 3.4vw, 2.6rem);
+    font-weight: 400;
+    font-style: italic;
+    padding: .85rem 0;
+    --speed: 38s;
+  }
+  .marquee__track {
+    display: inline-flex;
+    gap: 2.4rem;
+    white-space: nowrap;
+    animation: scroll var(--speed) linear infinite;
+    will-change: transform;
+  }
+  .marquee span { display: inline-flex; align-items: center; gap: 2.4rem; }
+  .marquee .dot {
+    color: var(--chili);
+    font-style: normal;
+  }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+  }
+
+  /* ---- sections ---- */
+  section {
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .label {
+    font-family: var(--display);
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--chili-deep);
+    margin-bottom: 1.4rem;
+  }
+  .lede {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3.4vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    max-width: 22ch;
+    margin-bottom: 1.5rem;
+  }
+  .lede em { font-style: italic; color: var(--chili); }
+
+  /* ---- ethos two-column ---- */
+  .ethos { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  @media (min-width: 880px) {
+    .ethos { grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  }
+  .ethos__body p { font-size: 1.1rem; line-height: 1.65; max-width: 38ch; }
+  .ethos__body p + p { margin-top: 1em; }
+  .ethos__quote {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    line-height: 1.25;
+    color: var(--ink);
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 3px solid var(--chili);
+  }
+  .ethos__quote .src {
+    display: block;
+    font-style: normal;
+    font-family: var(--display);
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 1rem;
+  }
+
+  /* ---- offer slab (bamboo) ---- */
+  .offer {
+    background: var(--bamboo);
+    color: var(--paper);
+    border-bottom: 1px solid var(--ink);
+  }
+  .offer .label { color: var(--brass); }
+  .offer .lede { color: var(--paper); }
+  .offer .lede em { color: var(--brass); }
+
+  .offer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    counter-reset: dish;
+  }
+  @media (min-width: 700px) {
+    .offer__grid { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 4rem); }
+  }
+  .offer__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-top: 1px solid rgba(241, 231, 210, 0.22);
+  }
+  .offer__row::before {
+    counter-increment: dish;
+    content: counter(dish, decimal-leading-zero);
+    font-family: var(--display);
+    font-size: .72rem;
+    letter-spacing: .18em;
+    color: var(--brass);
+  }
+  .offer__row h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.1;
+    margin-bottom: .35rem;
+  }
+  .offer__row p {
+    font-family: var(--body);
+    font-size: .98rem;
+    line-height: 1.5;
+    color: rgba(241, 231, 210, 0.85);
+    margin: 0;
+  }
+  .offer__note {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(241, 231, 210, 0.78);
+    max-width: 48ch;
+  }
+
+  /* ---- find us ---- */
+  .find { background: var(--paper-2); }
+  .find__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @media (min-width: 880px) {
+    .find__grid { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  }
+  .letterhead {
+    font-family: var(--display);
+    line-height: 1.35;
+  }
+  .letterhead .name {
+    display: block;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -.02em;
+    margin-bottom: 1.2rem;
+  }
+  .letterhead .addr {
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 1.4rem;
+  }
+  .letterhead .tel,
+  .letterhead .book {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    color: var(--chili-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--chili-deep);
+    padding-bottom: 2px;
+    margin-right: 1.6rem;
+  }
+  .letterhead .tel::before { content: "↳"; color: var(--chili); font-style: normal; }
+
+  .practical { font-family: var(--display); }
+  .practical dt {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 1.6rem;
+    margin-bottom: .25rem;
+  }
+  .practical dt:first-of-type { margin-top: 0; }
+  .practical dd { margin: 0; font-size: 1.1rem; }
+  .practical .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .35rem;
+  }
+  .practical .chips span {
+    border: 1px solid var(--ink);
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    letter-spacing: .04em;
+  }
+
+  /* ---- footer ---- */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.2rem, 4vw, 3rem);
+    font-family: var(--display);
+  }
+  footer .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+  }
+  footer .row p { margin: 0; }
+  footer .signoff {
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+  footer .colophon {
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(241, 231, 210, 0.6);
+  }
+  footer a { color: var(--paper); }
+
+  /* ---- reveal ---- */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(1.5rem); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="mark" href="#top">Cheng&nbsp;Du</a>
+  <a class="phone" href="tel:+441509268383">01509&nbsp;268383</a>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="name" style="border-bottom:none">
+    <span class="stamp" aria-hidden="true"></span>
+    <div>
+      <h1 class="hero__name" id="name">Cheng&nbsp;<em>Du</em></h1>
+      <p class="hero__caption">Real Chinese cooking, quietly served on Nottingham Road — for the people who already know, and the ones who are about to.</p>
+    </div>
+    <dl class="hero__meta">
+      <div>
+        <dt>Find us</dt>
+        <dd>20–22 Nottingham&nbsp;Road</dd>
+        <dd>Loughborough&nbsp;LE11&nbsp;1EU</dd>
+      </div>
+      <div>
+        <dt>Book a table</dt>
+        <dd class="big"><a class="tel" href="tel:+441509268383">01509&nbsp;268383</a></dd>
+      </div>
+      <div>
+        <dt>Service</dt>
+        <dd>Dine in · Takeaway · Delivery</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>No chop suey<span class="dot">·</span>No chow mein<span class="dot">·</span>Real Chinese cooking<span class="dot">·</span>Nottingham Road, Loughborough<span class="dot">·</span></span>
+      <span>No chop suey<span class="dot">·</span>No chow mein<span class="dot">·</span>Real Chinese cooking<span class="dot">·</span>Nottingham Road, Loughborough<span class="dot">·</span></span>
+    </div>
+  </div>
+
+  <section class="ethos reveal" aria-labelledby="ethos-label">
+    <div>
+      <p class="label" id="ethos-label">The kitchen</p>
+      <h2 class="lede">A small restaurant that has politely declined to <em>westernise</em>.</h2>
+    </div>
+    <div class="ethos__body">
+      <p>We are named after Chengdu — a city famous for the way it eats. Our kitchen cooks Chinese food the way it is meant to be cooked, not the way the British high street has long expected it to be.</p>
+      <p>If you arrive looking for chop suey or chow mein, we'll politely point you toward something we'd actually order ourselves. Come with an appetite for something new, or come back to a dish you already love. Either way, we'll feed you well.</p>
+      <blockquote class="ethos__quote">
+        Real Chinese food. No chop suey or chow mein on the menu — proper cooking.
+        <span class="src">A recurring note from public reviews</span>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="offer reveal" aria-labelledby="offer-label">
+    <p class="label" id="offer-label">How we do it</p>
+    <h2 class="lede">Four habits we keep in the <em>kitchen</em>.</h2>
+
+    <div class="offer__grid">
+      <div class="offer__row">
+        <div>
+          <h3>Cooked properly</h3>
+          <p>Every dish made to order. No shortcuts dressed up as house specials, no microwave finishes. If a dish takes time, we take the time.</p>
+        </div>
+      </div>
+      <div class="offer__row">
+        <div>
+          <h3>Vegetarian welcomed</h3>
+          <p>A real run of vegetable dishes, treated with the same care as anything else on the pass — not an afterthought tucked under the rice section.</p>
+        </div>
+      </div>
+      <div class="offer__row">
+        <div>
+          <h3>Eat in, take out, delivered</h3>
+          <p>Sit down with us in the dining room, collect a bag on your way home, or have it brought to the door. The cooking is the same either way.</p>
+        </div>
+      </div>
+      <div class="offer__row">
+        <div>
+          <h3>Phone first</h3>
+          <p>The kindest way to book a table, ask what's on the pass tonight, or place a takeaway is the oldest one — pick up the phone and we'll talk.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="offer__note">The menu lives in the restaurant — give us a call and we'll talk you through what's good tonight.</p>
+  </section>
+
+  <section class="find reveal" aria-labelledby="find-label">
+    <p class="label" id="find-label">Finding us</p>
+
+    <div class="find__grid">
+      <div class="letterhead">
+        <span class="name">Cheng Du</span>
+        <div class="addr">
+          20–22 Nottingham Road<br>
+          Loughborough<br>
+          Leicestershire&nbsp;LE11&nbsp;1EU
+        </div>
+        <a class="tel" href="tel:+441509268383">01509&nbsp;268383</a>
+      </div>
+
+      <dl class="practical">
+        <dt>Opening hours</dt>
+        <dd>Please call ahead — we'll tell you when the kitchen is on tonight.</dd>
+
+        <dt>Service</dt>
+        <dd class="chips">
+          <span>Dine&nbsp;in</span>
+          <span>Takeaway</span>
+          <span>Delivery</span>
+          <span>Vegetarian</span>
+        </dd>
+
+        <dt>Getting here</dt>
+        <dd>We're on Nottingham Road, just north of Loughborough town centre. Call us if you'd like directions from where you're coming from.</dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="row">
+    <p class="signoff">Come hungry.<br>We'll take it from there.</p>
+    <p class="colophon">
+      Cheng Du · Loughborough<br>
+      <a href="tel:+441509268383">01509 268383</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
